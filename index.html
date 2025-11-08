@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فلترة المنتجات</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .filter-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .filter-title {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .product-item {
+            padding: 8px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .no-products {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // مصفوفة المنتجات
+const products = [
+    { name: "Laptop", category: "Electronics", price: 25000, inStock: true, rating: 4.7 },
+    { name: "Smart Watch", category: "Electronics", price: 900, inStock: true, rating: 4.5 },
+    { name: "Headphones", category: "Electronics", price: 800, inStock: true, rating: 3.9 },
+    { name: "T-shirt", category: "Clothing", price: 350, inStock: true, rating: 4.1 },
+    { name: "Sneakers", category: "Clothing", price: 900, inStock: true, rating: 4.6 },
+    { name: "Jacket", category: "Clothing", price: 1200, inStock: true, rating: 4.8 },
+    { name: "Backpack", category: "Accessories", price: 500, inStock: true, rating: 4.3 }
+];
+
+// دالة لطباعة نتائج الفلتر
+function printFilterResults(filterName, filteredProducts) {
+    console.log(`\n- ${filterName}`);
+    
+    if (filteredProducts.length === 0) {
+        console.log("  لا توجد منتجات");
+    } else {
+        filteredProducts.forEach(product => {
+            const availability = product.inStock ? "✅" : "❌";
+            console.log(`  - ${product.name} - ${product.price} EGP - ${availability} ${product.rating}`);
+        });
+    }
+}
+
+console.log("=== نتائج فلترة المنتجات ===");
+
+// 1️⃣ الفلتر الأول: المنتجات المتوفرة فقط
+const availableProducts = products.filter(product => product.inStock === true);
+printFilterResults("المنتجات المتوفرة", availableProducts);
+
+// 2️⃣ الفلتر الثاني: المنتجات اللي سعرها أقل من 1000 جنيه
+const affordableProducts = products.filter(product => product.price < 1000);
+printFilterResults("المنتجات الأرخص من 1000", affordableProducts);
+
+// 3️⃣ الفلتر الثالث: المنتجات ذات التقييم العالي (rating >= 4.5)
+const highRatedProducts = products.filter(product => product.rating >= 4.5);
+printFilterResults("المنتجات ذات التقييم العالي", highRatedProducts);
+
+// 4️⃣ الفلتر الرابع: منتجات إلكترونيات بسعر أقل من 5000 ومتوفرة
+const electronicsUnder5000 = products.filter(product => 
+    product.category === "Electronics" && 
+    product.price < 5000 && 
+    product.inStock === true
+);
+printFilterResults("إلكترونيات أقل من 5000", electronicsUnder5000);
+    </script>
+</body>
+</html>
